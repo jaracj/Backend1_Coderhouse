@@ -37,16 +37,29 @@ router.post('/', async (req, res) => {
 });
 
 router.put('/:sid', async (req, res) => {
-    const id = parseInt(req.params.sid, 10);
-    
-    const { id: _, ...updateData } = req.body;
-    
-    const updatedService = await serviceManager.updateService(id, updateData);
-    
-    if (!updatedService) {
-        return res.status(404).json({ error: 'Servicio no encontrado' });
+    try {
+        const id = Number(req.params.sid);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({ error: 'ID inválido' });
+        }
+
+        const updatedService = await serviceManager.updateService(
+            id,
+            req.body
+        );
+
+        if (!updatedService) {
+            return res.status(404).json({
+                error: 'Servicio no encontrado'
+            });
+        }
+
+        res.status(200).json(updatedService);
+
+    } catch (error) {
+        res.status(400).json({ error: error.message });
     }
-    res.status(200).json(updatedService);
 });
 
 router.delete('/:sid', async (req, res) => {

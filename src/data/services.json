@@ -1,11 +1,20 @@
 [
-    {
-      "id": 1,
-      "name": "Consulta Médica",
-      "description": "Consulta general con médico clínico para evaluación de síntomas y diagnóstico",
-      "duration": 30,
-      "price": 5000,
-      "category": "Medicina Clínica",
-      "available": true
-    }
+  {
+    "id": 1,
+    "name": "Consulta Médica",
+    "description": "Consulta general con médico clínico para evaluación de síntomas y diagnóstico",
+    "duration": 30,
+    "price": 5000,
+    "category": "Medicina Clínica",
+    "available": true
+  },
+  {
+    "id": 2,
+    "name": "Sesión de Kinesiología Avanzada",
+    "description": "Rehabilitación física y recuperación muscular",
+    "duration": 60,
+    "price": 10000,
+    "category": "Kinesiología",
+    "available": true
+  }
 ]
